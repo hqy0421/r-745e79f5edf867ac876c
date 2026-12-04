@@ -150,6 +150,16 @@
       "lane": "bottom"
     },
     {
+      "id": "en-hum",
+      "language": "en",
+      "speaker": "guide",
+      "start": 9,
+      "end": 10,
+      "text": "(hum)",
+      "lane": "top",
+      "kind": "sound"
+    },
+    {
       "id": "en-booth",
       "language": "en",
       "speaker": "keeper",

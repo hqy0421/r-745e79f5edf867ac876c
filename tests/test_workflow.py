@@ -47,7 +47,8 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual([cue for cue in result.cues if cue.start < 9 and cue.end > 6], [])
         self.assertEqual({loss.id: loss.missing for loss in result.losses},
                          {"en-welcome": (0,), "zh-welcome": (0,), "en-bridge": (6,),
-                          "en-booth": (7, 8), "zh-booth": (7, 8), "booth": (8,)})
+                          "en-booth": (7, 8), "zh-booth": (7, 8), "en-hum": (9,),
+                          "booth": (8,)})
         changed = self.project.edit_cue("en-welcome", replace(self.project.cues[0], text="Edit after preview"))
         with self.assertRaisesRegex(ValueError, "changed"):
             proposal.accept(changed)

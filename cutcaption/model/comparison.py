@@ -87,7 +87,8 @@ def changed_captions(previous, current):
         current_speaker = new_speakers[after.speaker] if after else ""
         fields = []
         if before and after:
-            fields.extend(field for field in ("language", "speaker", "start", "end", "text", "lane", "parent")
+            fields.extend(field for field in ("language", "speaker", "start", "end", "text",
+                                              "lane", "parent", "kind")
                           if getattr(before, field) != getattr(after, field))
             if previous_time != current_time:
                 fields.append("program time")

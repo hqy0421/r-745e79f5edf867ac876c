@@ -8,7 +8,7 @@ from ..model.project import load_project
 from ..quality.checks import inspect
 from ..quality.summary import summarize_tracks
 from ..release.inspection import inspect_release
-from ..release.package import publish
+from ..release.package import publish, publish_dual
 from ..release.tables import finding_report, save_csv, summary_report, text_csv
 
 
@@ -26,11 +26,12 @@ def make_parser():
         ("findings", "write caption check results as CSV"),
         ("coverage", "write language coverage as CSV"),
         ("publish", "publish the selected tracks to a new folder"),
+        ("publish-imsc", "publish paired WebVTT and IMSC files to a new folder"),
     ):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("project", type=Path)
         command.add_argument("--language", action="append")
-        if name == "publish":
+        if name in ("publish", "publish-imsc"):
             command.add_argument("destination", type=Path)
         else:
             command.add_argument("--out", type=Path)
@@ -66,6 +67,8 @@ def main(argv):
         chosen = languages(project, args.language)
         if args.command == "publish":
             publish(project, args.destination, chosen)
+        elif args.command == "publish-imsc":
+            publish_dual(project, args.destination, chosen)
         elif args.command == "coverage":
             tracks, _ = summarize_tracks(project, chosen)
             emit(summary_report(project, tracks), args.out)

@@ -28,6 +28,11 @@ class Cue:
     text: str
     lane: str = "bottom"
     parent: str | None = None
+    kind: str = "dialogue"
+
+    @property
+    def is_sound(self):
+        return self.kind == "sound"
 
 
 @dataclass(frozen=True)
@@ -86,6 +91,8 @@ class Project:
                 raise ValueError(f"{cue.id}: invalid range, language or speaker")
             if cue.lane not in {"top", "bottom"}:
                 raise ValueError(f"{cue.id}: lane must be top or bottom")
+            if cue.kind not in {"dialogue", "sound"}:
+                raise ValueError(f"{cue.id}: kind must be dialogue or sound")
             label(cue.text, "caption text")
         for marker in self.markers:
             if self.timeline.tick(marker.frame) == self.timeline.boundaries[-1]:

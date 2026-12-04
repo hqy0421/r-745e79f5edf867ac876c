@@ -68,6 +68,40 @@ class DesktopTests(TestCase):
             self.assertEqual({path.name for path in (Path(directory) / "release").iterdir()},
                              {"en.vtt", "zh.vtt", "review.json"})
 
+    def test_sound_cue_editor_disables_speaker_and_keeps_type(self):
+        from tkinter import ttk
+
+        from cutcaption.cues import load_project
+        from cutcaption.desktop import EXAMPLES, Workbench
+
+        def button(container, name):
+            children = list(container.winfo_children())
+            while children:
+                child = children.pop()
+                if isinstance(child, ttk.Button) and child.cget("text") == name:
+                    return child
+                children.extend(child.winfo_children())
+            self.fail(f"no button {name}")
+
+        workbench = Workbench(self.root, load_project(EXAMPLES / "pilot.json"))
+        self.root.update()
+        workbench.new_cue()
+        workbench.kind_field.set("sound")
+        workbench.toggle_kind()
+        self.assertEqual(str(workbench.speaker_field.cget("state")), "disabled")
+        workbench.text_field.insert("1.0", "(wind)")
+        before = len(workbench.project.cues)
+        button(self.root, "Apply caption").invoke()
+        self.root.update()
+        self.assertEqual(len(workbench.project.cues), before + 1)
+        cue = next(cue for cue in workbench.project.cues if cue.text == "(wind)")
+        self.assertTrue(cue.is_sound)
+        # Reopening the sound cue reflects its type and keeps the speaker field disabled.
+        workbench.rows.selection_set(cue.id)
+        workbench.choose_cue()
+        self.assertEqual(workbench.kind_field.get(), "sound")
+        self.assertEqual(str(workbench.speaker_field.cget("state")), "disabled")
+
 
     def test_review_menu_catalog_markers_notes_import_and_snapshot_comparison(self):
         import tkinter as tk

@@ -112,8 +112,9 @@ class Workbench:
         self.clock_label = ttk.Label(controls)
         self.clock_label.pack(side="left", padx=10)
 
-        self.rows = self.make_table(editor, (("start", "Start", 58), ("end", "End", 58),
-                                             ("speaker", "Speaker", 83), ("text", "Caption", 195)), 7)
+        self.rows = self.make_table(editor, (("start", "Start", 52), ("end", "End", 52),
+                                             ("kind", "Type", 64), ("speaker", "Speaker", 76),
+                                             ("text", "Caption", 185)), 7)
         self.rows.bind("<<TreeviewSelect>>", self.choose_cue)
         fields = ttk.Frame(editor)
         fields.pack(fill="x", pady=7)
@@ -125,6 +126,10 @@ class Workbench:
         ttk.Label(fields, text="Lane").grid(column=3, row=0, sticky="w")
         self.lane_field = ttk.Combobox(fields, values=("bottom", "top"), state="readonly", width=8)
         self.lane_field.grid(column=3, row=1, sticky="ew")
+        ttk.Label(fields, text="Type").grid(column=4, row=0, sticky="w")
+        self.kind_field = ttk.Combobox(fields, values=("dialogue", "sound"), state="readonly", width=9)
+        self.kind_field.grid(column=4, row=1, sticky="ew", padx=(0, 5))
+        self.kind_field.bind("<<ComboboxSelected>>", lambda event: self.toggle_kind())
         self.text_field = tk.Text(editor, height=4, width=38, wrap="word", undo=True)
         self.text_field.pack(fill="x")
         actions = ttk.Frame(editor)
@@ -183,8 +188,9 @@ class Workbench:
         self.rows.delete(*self.rows.get_children())
         speakers = dict(self.project.speakers)
         for cue in self.project.track_cues(self.language.get()):
+            speaker = "" if cue.is_sound else speakers[cue.speaker]
             self.rows.insert("", "end", iid=cue.id, values=(
-                cue.start, cue.end, speakers[cue.speaker], " ".join(cue.text.splitlines())))
+                cue.start, cue.end, cue.kind, speaker, " ".join(cue.text.splitlines())))
         self.new_cue()
         self.check(report_status=False)
         self.paint()
@@ -212,7 +218,8 @@ class Workbench:
         names = dict(self.project.speakers)
         cues = self.project.visible(self.language.get(), self.frame)
         for lane, y in (("top", height * .12), ("bottom", height * .87)):
-            active = [f"{names[cue.speaker]}: {cue.text}" for cue in cues if cue.lane == lane]
+            active = [(f"♪ {cue.text}" if cue.is_sound else f"{names[cue.speaker]}: {cue.text}")
+                      for cue in cues if cue.lane == lane]
             if active:
                 item = self.canvas.create_text(width / 2, y, width=max(20, width - 35),
                                                text="\n".join(active), fill="white", justify="center",
@@ -297,8 +304,14 @@ class Workbench:
         self.fill(self.start_field, self.frame)
         self.fill(self.end_field, self.frame + 1)
         self.speaker_field.current(0)
+        self.speaker_field.configure(state="readonly")
         self.lane_field.set("bottom")
+        self.kind_field.set("dialogue")
         self.text_field.delete("1.0", "end")
+
+    def toggle_kind(self):
+        # Sound cues are independent audio events: they carry no credited speaker.
+        self.speaker_field.configure(state="disabled" if self.kind_field.get() == "sound" else "readonly")
 
     def choose_cue(self, event=None):
         if not self.rows.selection():
@@ -310,15 +323,18 @@ class Workbench:
         self.fill(self.end_field, cue.end)
         self.speaker_field.set(cue.speaker)
         self.lane_field.set(cue.lane)
+        self.kind_field.set(cue.kind)
+        self.toggle_kind()
         self.text_field.delete("1.0", "end")
         self.text_field.insert("1.0", cue.text)
         self.seek(cue.start)
 
     def apply_cue(self):
         try:
+            kind = self.kind_field.get()
             values = dict(start=int(self.start_field.get()), end=int(self.end_field.get()),
                           text=self.text_field.get("1.0", "end-1c"),
-                          speaker=self.speaker_field.get(), lane=self.lane_field.get())
+                          speaker=self.speaker_field.get(), lane=self.lane_field.get(), kind=kind)
             cue = replace(self.selected, **values) if self.selected else Cue(
                 id=uuid4().hex, language=self.language.get(), **values)
             self.refresh(self.project.edit_cue(self.selected.id if self.selected else None, cue))

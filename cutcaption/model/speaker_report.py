@@ -33,8 +33,10 @@ def speaking_workload(project, *, from_frame=0, through_frame=None, language=Non
     for track in languages:
         by_speaker = defaultdict(list)
         for cue in project.track_cues(track.language):
-            if cue.start < limit and cue.end > from_frame:
-                by_speaker[cue.speaker].append(cue)
+            # Independent sound cues are not credited to a speaking voice.
+            if cue.is_sound or not (cue.start < limit and cue.end > from_frame):
+                continue
+            by_speaker[cue.speaker].append(cue)
         for identifier, name in project.speakers:
             entries = by_speaker[identifier]
             if not entries:
