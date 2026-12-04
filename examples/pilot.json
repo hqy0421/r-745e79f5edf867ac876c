@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "title": "The Lantern Rehearsal",
+  "version": "cut-a",
+  "clock": 120000,
+  "media": [
+    {
+      "id": "terrace",
+      "title": "Lantern terrace",
+      "color": "#214b57",
+      "rate": [
+        3,
+        1
+      ],
+      "mode": "VFR",
+      "durations": [
+        40000,
+        60000,
+        30000,
+        70000,
+        50000,
+        30000,
+        40000
+      ]
+    },
+    {
+      "id": "ticket",
+      "title": "Ticket booth",
+      "color": "#733f52",
+      "rate": [
+        3,
+        1
+      ],
+      "mode": "CFR",
+      "durations": [
+        40000,
+        40000,
+        40000,
+        40000,
+        40000,
+        40000,
+        40000,
+        40000
+      ]
+    },
+    {
+      "id": "street",
+      "title": "Blue street",
+      "color": "#354262",
+      "rate": [
+        3,
+        1
+      ],
+      "mode": "VFR",
+      "durations": [
+        70000,
+        30000,
+        50000,
+        40000,
+        60000,
+        30000
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "terrace-a",
+      "media": "terrace",
+      "source_start": 0,
+      "durations": [
+        40000,
+        60000,
+        30000,
+        70000,
+        50000,
+        30000
+      ]
+    },
+    {
+      "id": "ticket-a",
+      "media": "ticket",
+      "source_start": 1,
+      "durations": [
+        40000,
+        40000,
+        40000,
+        40000
+      ]
+    },
+    {
+      "id": "street-a",
+      "media": "street",
+      "source_start": 0,
+      "durations": [
+        70000,
+        30000,
+        50000,
+        40000,
+        60000,
+        30000
+      ]
+    }
+  ],
+  "speakers": {
+    "guide": "Guide",
+    "keeper": "Keeper"
+  },
+  "tracks": [
+    {
+      "language": "en",
+      "title": "English",
+      "max_cps": 17,
+      "max_cells": 34,
+      "max_lines": 2
+    },
+    {
+      "language": "zh",
+      "title": "中文",
+      "max_cps": 11,
+      "max_cells": 30,
+      "max_lines": 2
+    }
+  ],
+  "cues": [
+    {
+      "id": "en-welcome",
+      "language": "en",
+      "speaker": "guide",
+      "start": 0,
+      "end": 3,
+      "text": "Mind the lantern.",
+      "lane": "bottom"
+    },
+    {
+      "id": "zh-welcome",
+      "language": "zh",
+      "speaker": "guide",
+      "start": 0,
+      "end": 3,
+      "text": "小心灯笼。",
+      "lane": "bottom"
+    },
+    {
+      "id": "en-bridge",
+      "language": "en",
+      "speaker": "guide",
+      "start": 4,
+      "end": 7,
+      "text": "The door was open.",
+      "lane": "bottom"
+    },
+    {
+      "id": "en-booth",
+      "language": "en",
+      "speaker": "keeper",
+      "start": 7,
+      "end": 9,
+      "text": "Tickets, please.",
+      "lane": "bottom"
+    },
+    {
+      "id": "zh-booth",
+      "language": "zh",
+      "speaker": "keeper",
+      "start": 7,
+      "end": 9,
+      "text": "请出示门票。",
+      "lane": "bottom"
+    },
+    {
+      "id": "en-street",
+      "language": "en",
+      "speaker": "keeper",
+      "start": 11,
+      "end": 14,
+      "text": "Follow the blue lights.",
+      "lane": "bottom"
+    },
+    {
+      "id": "zh-street",
+      "language": "zh",
+      "speaker": "keeper",
+      "start": 11,
+      "end": 14,
+      "text": "沿着灯走。",
+      "lane": "bottom"
+    },
+    {
+      "id": "en-street-sign",
+      "language": "en",
+      "speaker": "guide",
+      "start": 12,
+      "end": 13,
+      "text": "LEFT & RIGHT",
+      "lane": "top"
+    }
+  ],
+  "markers": [
+    {
+      "id": "lamp",
+      "frame": 2,
+      "text": "Lantern swing"
+    },
+    {
+      "id": "booth",
+      "frame": 8,
+      "text": "Ticket handoff"
+    },
+    {
+      "id": "turn",
+      "frame": 12,
+      "text": "Keeper turns"
+    }
+  ]
+}

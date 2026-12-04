@@ -1,0 +1,49 @@
+{
+  "base_version": "cut-a",
+  "version": "cut-b",
+  "shots": [
+    {
+      "id": "street-b",
+      "media": "street",
+      "source_start": 0,
+      "durations": [
+        70000,
+        60000,
+        100000,
+        40000,
+        60000,
+        30000
+      ],
+      "retain": {
+        "shot": "street-a",
+        "offset": 0
+      }
+    },
+    {
+      "id": "ticket-insert",
+      "media": "ticket",
+      "source_start": 1,
+      "durations": [
+        40000,
+        40000,
+        40000
+      ]
+    },
+    {
+      "id": "terrace-b",
+      "media": "terrace",
+      "source_start": 1,
+      "durations": [
+        60000,
+        30000,
+        70000,
+        50000,
+        30000
+      ],
+      "retain": {
+        "shot": "terrace-a",
+        "offset": 1
+      }
+    }
+  ]
+}
